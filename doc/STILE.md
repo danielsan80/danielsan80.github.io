@@ -214,8 +214,8 @@ scuro sul foglio.
 anello del colore della superficie, spesso quanto il bordo.
 
 I progetti in evidenza hanno la foto sempre a destra. Su mobile la foto
-va sopra, centrata, e il testo resta allineato a sinistra. Il summary è giustificato,
-a sinistra su mobile, dove gli spazi si aprirebbero troppo.
+va sopra, centrata, e il testo resta allineato a sinistra. Il summary è corto e
+centrato, come la testata, e tiene gli a capo del contenuto.
 
 **Favicon**: la griglia 3×3 del marcatore skill, con otto celle piene e quella in alto
 a destra trasparente — c'è sempre da imparare. È l'ordine di riempimento del

@@ -49,10 +49,9 @@
 .summary {
   margin: var(--space-5) auto 0;
   max-width: 34rem;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.5;
-  text-align: justify;
-  hyphens: auto;
+  white-space: pre-line;
 }
 
 .projects {
@@ -129,10 +128,6 @@
 @media (max-width: 30rem) {
   .headlineItem {
     display: block;
-  }
-
-  .summary {
-    text-align: left;
   }
 
   .separator {
