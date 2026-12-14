@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { experienceSchema, projectSchema, skillGroupSchema } from "./schema";
+import {
+  experienceSchema,
+  identitySchema,
+  projectSchema,
+  skillGroupSchema,
+} from "./schema";
 import {
   contentViolations,
   dateViolations,
@@ -198,6 +203,45 @@ describe("schemaViolations", () => {
       {
         path: "projects[1].role",
         message: 'Invalid option: expected one of "author"|"contributor"',
+      },
+    ]);
+  });
+
+  it("keeps the LinkedIn headline and about bilingual", () => {
+    expect(
+      schemaViolations(
+        identitySchema,
+        {
+          name: "Mario Rossi",
+          portrait: {
+            src: "/photos/portrait.svg",
+            alt: { it: "Mario sotto un lavello", en: "Mario under a sink" },
+          },
+          channels: {
+            home: {
+              headline: [["Master plumber"]],
+              summary: { it: "Faccio l'idraulico", en: "I am a plumber" },
+            },
+            cv: {
+              headline: "Master Plumber",
+              summary: { it: "Idraulico dal 2006", en: "A plumber since 2006" },
+            },
+            linkedin: {
+              headline: { it: "Trovo le perdite" },
+              about: { en: "Pipes leak, I find where" },
+            },
+          },
+        },
+        "identity",
+      ),
+    ).toEqual([
+      {
+        path: "identity.channels.linkedin.headline.en",
+        message: "Invalid input: expected string, received undefined",
+      },
+      {
+        path: "identity.channels.linkedin.about.it",
+        message: "Invalid input: expected string, received undefined",
       },
     ]);
   });

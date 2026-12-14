@@ -28,6 +28,10 @@ export const identitySchema = z.strictObject({
       headline: translatable(z.string()),
       summary: localized(z.string()),
     }),
+    linkedin: z.strictObject({
+      headline: localized(z.string()),
+      about: localized(z.string()),
+    }),
   }),
 });
 
